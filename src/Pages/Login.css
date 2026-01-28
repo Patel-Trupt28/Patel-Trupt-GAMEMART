@@ -1,0 +1,458 @@
+/* Enhanced Gaming Login/Signup Page with Dynamic Effects */
+
+/* Import Gaming Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+/* CSS Variables for Dynamic Effects */
+:root {
+  --neon-blue: #00ffff;
+  --neon-pink: #ff0080;
+  --neon-green: #00ff80;
+  --dark-bg: #0a0a0a;
+  --darker-bg: #050505;
+  --glow-intensity: 0 0 20px;
+}
+
+/* Enhanced Login Container with Animated Background */
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 173, 238, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 0, 128, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(0, 255, 128, 0.1) 0%, transparent 50%),
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  padding: 20px;
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background Particles */
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #00ffff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #ff0080, transparent),
+    radial-gradient(1px 1px at 90px 40px, #00ff80, transparent),
+    radial-gradient(1px 1px at 130px 80px, #00ffff, transparent),
+    radial-gradient(2px 2px at 160px 30px, #ff0080, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: particleFloat 20s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-100px); }
+}
+
+/* Enhanced Login Box with 3D Effects */
+.login-box {
+  background: linear-gradient(135deg, rgba(20, 20, 30, 0.9) 0%, rgba(30, 30, 40, 0.9) 100%);
+  border: 2px solid transparent;
+  border-image: linear-gradient(45deg, #00ffff, #ff0080, #00ff80, #ff0080) 1;
+  border-radius: 25px;
+  box-shadow: 
+    0 0 50px rgba(0, 255, 255, 0.3),
+    0 0 100px rgba(255, 0, 128, 0.2),
+    inset 0 0 50px rgba(0, 255, 255, 0.1);
+  padding: 60px 50px;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Enhanced Border Animation */
+.login-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00ffff, #ff0080, #00ff80, #00ffff);
+  animation: enhancedGlow 3s linear infinite;
+}
+
+@keyframes enhancedGlow {
+  0% { transform: translateX(-100%) scaleX(0); }
+  50% { transform: translateX(0) scaleX(1); }
+  100% { transform: translateX(100%) scaleX(0); }
+}
+
+/* Enhanced Title with 3D Text Effect */
+.login-box h2 {
+  color: #00ffff;
+  margin-bottom: 15px;
+  font-size: 36px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  background: linear-gradient(45deg, #00ffff, #ff0080, #00ff80);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  animation: titlePulse 2s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { 
+    filter: drop-shadow(0 0 10px #00ffff);
+    transform: scale(1);
+  }
+  50% { 
+    filter: drop-shadow(0 0 20px #00ffff) drop-shadow(0 0 30px #ff0080);
+    transform: scale(1.05);
+  }
+}
+
+.login-subtitle {
+  color: #b0b0b0;
+  margin-bottom: 40px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(0, 173, 238, 0.5);
+}
+
+/* Enhanced Form Groups */
+.form-group {
+  margin-bottom: 30px;
+  text-align: left;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px;
+  color: #00ffff;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px rgba(0, 173, 238, 0.5);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 15px 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(0, 173, 238, 0.3);
+  border-radius: 10px;
+  font-size: 16px;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  letter-spacing: 1px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #00ffff;
+  box-shadow: 
+    0 0 20px rgba(0, 173, 238, 0.5),
+    inset 0 0 20px rgba(0, 173, 238, 0.1);
+  background: rgba(0, 173, 238, 0.1);
+  transform: translateY(-2px);
+}
+
+.form-group input::placeholder {
+  color: #666;
+  letter-spacing: 1px;
+}
+
+/* Enhanced Checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  font-weight: normal;
+  cursor: pointer;
+  color: #b0b0b0;
+  text-transform: none;
+  transition: all 0.3s ease;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: auto;
+  margin-right: 10px;
+  accent-color: #00ffff;
+  transform: scale(1.2);
+}
+
+.checkbox-group label:hover {
+  color: #00ffff;
+  text-shadow: 0 0 5px rgba(0, 173, 238, 0.5);
+}
+
+/* Enhanced Login Button */
+.login-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(45deg, #00ffff, #ff0080);
+  color: #000;
+  border: none;
+  border-radius: 15px;
+  font-size: 20px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 173, 238, 0.4);
+}
+
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.login-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 
+    0 15px 35px rgba(0, 173, 238, 0.6),
+    0 0 30px rgba(255, 0, 128, 0.4);
+}
+
+.login-btn:hover::before {
+  left: 100%;
+}
+
+.login-btn:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Enhanced Error/Success Messages */
+.error-message {
+  background: linear-gradient(135deg, rgba(255, 0, 0, 0.2) 0%, rgba(255, 77, 77, 0.2) 100%);
+  color: #ff4d4d;
+  padding: 15px 20px;
+  border: 2px solid #ff4d4d;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+  animation: errorPulse 2s ease-in-out infinite;
+}
+
+@keyframes errorPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 77, 77, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(255, 77, 77, 0.8); }
+}
+
+.success-message {
+  background: linear-gradient(135deg, rgba(0, 255, 0, 0.2) 0%, rgba(0, 255, 128, 0.2) 100%);
+  color: #00ff7f;
+  padding: 15px 20px;
+  border: 2px solid #00ff7f;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(0, 255, 127, 0.7);
+  animation: successPulse 2s ease-in-out infinite;
+}
+
+@keyframes successPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 127, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 127, 0.8); }
+}
+
+/* Enhanced Social Login */
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.social-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-3px);
+  border-color: #00ffff;
+  box-shadow: 0 8px 25px rgba(0, 173, 238, 0.4);
+}
+
+.social-btn:hover::before {
+  opacity: 1;
+}
+
+.social-btn img {
+  width: 24px;
+  height: 24px;
+  margin-right: 15px;
+  filter: brightness(0) invert(1);
+  transition: all 0.3s ease;
+}
+
+.social-btn:hover img {
+  filter: brightness(1) invert(0);
+}
+
+.social-btn.google {
+  border-color: #4285f4;
+  color: #4285f4;
+}
+
+.social-btn.google:hover {
+  border-color: #00ffff;
+  box-shadow: 0 8px 25px rgba(66, 133, 244, 0.5);
+}
+
+.social-btn.facebook {
+  border-color: #1877f2;
+  color: #1877f2;
+}
+
+.social-btn.facebook:hover {
+  border-color: #00ffff;
+  box-shadow: 0 8px 25px rgba(24, 119, 242, 0.5);
+}
+
+.social-btn.github {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.social-btn.github:hover {
+  border-color: #00ffff;
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.5);
+}
+
+/* Enhanced Signup Link */
+.signup-link {
+  margin-top: 30px;
+  color: #b0b0b0;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+.signup-link a {
+  color: #00ffff;
+  text-decoration: none;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 173, 238, 0.7);
+  transition: all 0.3s ease;
+}
+
+.signup-link a:hover {
+  color: #ff0080;
+  text-shadow: 0 0 20px rgba(255, 0, 128, 0.7);
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 15px;
+  }
+  
+  .login-box {
+    padding: 40px 30px;
+    max-width: 400px;
+  }
+  
+  .login-box h2 {
+    font-size: 28px;
+  }
+  
+  .form-group input {
+    padding: 12px 15px;
+    font-size: 15px;
+  }
+  
+  .login-btn {
+    font-size: 18px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-box {
+    padding: 30px 20px;
+    max-width: 350px;
+  }
+  
+  .login-box h2 {
+    font-size: 24px;
+  }
+  
+  .social-btn {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+}
+
+/* Special Gaming Effects */
+.login-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00ffff, #ff0080, #00ff80, #ff0080, #00ffff);
+  animation: enhancedScan 2s linear infinite;
+}
+
+@keyframes enhancedScan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

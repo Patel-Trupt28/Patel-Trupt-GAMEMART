@@ -1,0 +1,35 @@
+.aboutus-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2rem 1rem;
+  background-color: rgba(20, 20, 30, 0.95);
+  color: #b0b0b0;
+  font-family: 'Orbitron', 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.aboutus-container h1 {
+  font-size: 2.5rem;
+  color: #00adee;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.aboutus-container p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  text-align: justify;
+  color: #cfd8dc;
+}
+
+.aboutus-container p:last-child {
+  margin-bottom: 0;
+  font-style: italic;
+  color: #00adee;
+  text-align: center;
+}
